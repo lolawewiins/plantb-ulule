@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan't B — Cultivez fruits, légumes et herbes chez vous | Ulule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-900: #14361f;
+    --green-700: #1f5a32;
+    --green-500: #2d8a4e;
+    --green-300: #7bc096;
+    --green-50: #eef7f0;
+    --cream: #f7f3ea;
+    --terracotta: #c8643c;
+    --ulule-blue: #0095e8;
+    --ulule-blue-dark: #007ec3;
+    --ulule-line: #a4d8ed;
+    --dark: #1a1a1a;
+    --grey-700: #4a4a4a;
+    --grey-600: #5b5b5b;
+    --grey-400: #9a9a9a;
+    --grey-300: #d6d6d6;
+    --grey-200: #e8e8e8;
+    --grey-100: #f3f3f3;
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ============ HEADER ULULE ============ */
+  .ulule-header {
+    background: var(--white);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .ulule-header__inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+  .ulule-logo img {
+    height: 38px;
+    width: auto;
+    display: block;
+  }
+  .ulule-nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex: 1;
+  }
+  .ulule-nav a {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .ulule-nav a:hover { color: var(--ulule-blue); }
+  .ulule-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .ulule-right a {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ulule-right a:hover { color: var(--ulule-blue); }
+
+  /* ============ HERO avec fond topographique ============ */
+  .hero-wrapper {
+    background: var(--white);
+    padding: 0 0 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* Motif topographique en SVG inline en background */
+  .hero-wrapper::before, .hero-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 280px;
+    height: 100%;
+    z-index: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 800' fill='none' stroke='%23a4d8ed' stroke-width='1.5'><path d='M-50 50 Q 80 80 150 120 T 320 180'/><path d='M-50 90 Q 100 130 180 170 T 340 240'/><path d='M-50 140 Q 90 180 170 230 T 330 310'/><path d='M-50 200 Q 110 240 200 290 T 360 380'/><path d='M-50 270 Q 80 310 160 360 T 320 450'/><path d='M-50 340 Q 100 380 190 440 T 350 530'/><path d='M-50 410 Q 90 460 180 520 T 340 610'/><path d='M-50 490 Q 110 540 200 600 T 360 680'/><path d='M-50 570 Q 80 610 170 670 T 320 760'/><path d='M-50 660 Q 100 700 190 760 T 350 840'/></svg>");
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  .hero-wrapper::before { left: 0; }
+  .hero-wrapper::after {
+    right: 0;
+    transform: scaleX(-1);
+  }
+
+  .hero-card {
+    position: relative;
+    z-index: 1;
+    max-width: 1140px;
+    margin: 30px auto 0;
+    background: var(--white);
+    border-radius: 4px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+    padding: 48px 64px 40px;
+    overflow: hidden;
+  }
+  @media (max-width: 900px) {
+    .hero-card { padding: 32px 24px; margin: 20px 16px 0; }
+  }
+
+  .hero__title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.2;
+    color: var(--dark);
+    text-align: center;
+    letter-spacing: -0.5px;
+    margin-bottom: 14px;
+  }
+  .hero__subtitle {
+    font-size: 17px;
+    color: var(--grey-700);
+    text-align: center;
+    margin-bottom: 32px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .hero__grid { grid-template-columns: 1fr; gap: 24px; }
+  }
+
+  .hero__video {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+    background: var(--green-900);
+    cursor: pointer;
+  }
+  .hero__video img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero__video__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    background: rgba(0, 149, 232, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+  }
+  .hero__video:hover .hero__video__play { transform: translate(-50%, -50%) scale(1.05); }
+  .hero__video__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--ulule-blue);
+    color: white;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Bloc stats à droite */
+  .hero__stats {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .stat-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .stat-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .stat-text__value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.1;
+  }
+  .stat-text__label {
+    font-size: 14px;
+    color: var(--grey-600);
+  }
+  .stat-text__badge {
+    display: inline-block;
+    background: var(--green-50);
+    color: var(--green-700);
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+  .stats-divider {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .stats-divider .stat-line { gap: 10px; }
+  .stats-divider .stat-text__value { font-size: 18px; }
+  .stats-divider .stat-text__label { font-size: 13px; }
+
+  .btn-contribute {
+    display: block;
+    width: 100%;
+    background: var(--ulule-blue);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    margin-top: 8px;
+    transition: background 0.15s;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .btn-contribute:hover { background: var(--ulule-blue-dark); }
+  .btn-contribute small {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 4px;
+    opacity: 0.95;
+  }
+  .secured-payment {
+    text-align: center;
+    font-size: 13px;
+    color: var(--grey-600);
+    text-decoration: underline;
+    margin-top: 12px;
+    cursor: pointer;
+  }
+
+  /* Footer carte : projet + ville + boutons */
+  .hero__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--grey-200);
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero__creator {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .creator-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--green-700);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .creator-info__name {
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--dark);
+  }
+  .creator-info__meta {
+    font-size: 13px;
+    color: var(--grey-600);
+    margin-top: 2px;
+    display: flex;
+    gap: 14px;
+  }
+  .hero__actions {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-action {
+    background: var(--white);
+    border: 1px solid var(--grey-300);
+    color: var(--dark);
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    transition: border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-action:hover { border-color: var(--ulule-blue); color: var(--ulule-blue); }
+
+  .people-on-page {
+    text-align: right;
+    font-size: 13px;
+    color: var(--grey-600);
+    padding: 14px 64px 0;
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  /* ============ ZONE PRINCIPALE 2 colonnes ============ */
+  .ulule-layout {
+    max-width: 1280px;
+    margin: 40px auto 0;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 40px;
+    margin-bottom: 80px;
+  }
+  @media (max-width: 1000px) {
+    .ulule-layout { grid-template-columns: 1fr; }
+  }
+
+  .content { min-width: 0; }
+
+  /* Onglets de navigation */
+  .tabs-nav {
+    display: flex;
+    gap: 28px;
+    border-bottom: 1px solid var(--grey-300);
+    margin-bottom: 32px;
+    overflow-x: auto;
+    position: sticky;
+    top: 74px;
+    background: var(--white);
+    z-index: 40;
+  }
+  .tab-link {
+    padding: 14px 0;
+    color: var(--grey-600);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .tab-link:hover, .tab-link.active {
+    color: var(--ulule-blue);
+    border-bottom-color: var(--ulule-blue);
+  }
+
+  /* Sections de contenu */
+  .section {
+    margin-bottom: 56px;
+    scroll-margin-top: 150px;
+  }
+  .section__label {
+    display: inline-block;
+    background: var(--green-50);
+    color: var(--green-700);
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section__title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--green-900);
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .section__intro {
+    font-size: 18px;
+    color: var(--dark);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .section p {
+    font-size: 16px;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+  .section h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--green-900);
+    margin: 32px 0 12px;
+  }
+  .section ul {
+    margin-bottom: 16px;
+    padding-left: 0;
+    list-style: none;
+  }
+  .section ul li {
+    padding-left: 28px;
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .section ul li::before {
+    content: '🌱';
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+
+  .inline-img {
+    margin: 28px 0;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .inline-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .inline-img__caption {
+    background: var(--green-50);
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--green-700);
+    font-style: italic;
+  }
+  .img-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 28px 0;
+  }
+  @media (max-width: 700px) { .img-duo { grid-template-columns: 1fr; } }
+  .img-duo > div {
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+  .img-duo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pullquote {
+    background: var(--green-50);
+    border-left: 4px solid var(--green-500);
+    padding: 22px 26px;
+    margin: 28px 0;
+    border-radius: 0 8px 8px 0;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.4;
+    color: var(--green-900);
+  }
+  .pullquote cite {
+    display: block;
+    margin-top: 10px;
+    font-style: normal;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--grey-600);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 28px 0;
+  }
+  @media (max-width: 700px) { .stats-grid { grid-template-columns: 1fr; } }
+  .stat-card {
+    background: var(--green-900);
+    color: white;
+    padding: 22px;
+    border-radius: 10px;
+  }
+  .stat-card__number {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 38px;
+    color: var(--green-300);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-card__text { font-size: 14px; opacity: 0.85; }
+
+  .veggie-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 24px 0;
+  }
+  @media (max-width: 700px) { .veggie-grid { grid-template-columns: repeat(2, 1fr); } }
+  .veggie {
+    background: var(--green-50);
+    border: 1px solid var(--green-300);
+    padding: 16px 12px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .veggie__icon { font-size: 28px; margin-bottom: 4px; display: block; }
+  .veggie__name { font-size: 13px; font-weight: 600; color: var(--green-900); }
+
+  /* Budget */
+  .budget-table {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 20px 0;
+    border: 1px solid var(--grey-300);
+  }
+  .budget-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 14px;
+    align-items: center;
+    padding: 13px 14px;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  .budget-row + .budget-row { border-top: 1px solid var(--grey-100); }
+  .budget-row__label { font-weight: 500; }
+  .budget-row__amount { font-family: 'Fraunces', serif; font-weight: 600; color: var(--green-700); }
+  .budget-row__percent {
+    background: var(--green-50);
+    color: var(--green-700);
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 52px;
+    text-align: center;
+  }
+  .budget-row--total {
+    background: var(--green-900);
+    color: white;
+    margin-top: 4px;
+  }
+  .budget-row--total .budget-row__amount { color: var(--green-300); }
+  .budget-row--total .budget-row__percent { background: var(--green-700); color: white; }
+
+  /* Sidebar contreparties */
+  .sidebar { min-width: 0; }
+  .sidebar-sticky { position: sticky; top: 100px; }
+
+  .rewards-section__title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--dark);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .reward-card {
+    background: var(--white);
+    border: 1px solid var(--grey-300);
+    border-radius: 4px;
+    padding: 18px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+  .reward-card:hover {
+    border-color: var(--ulule-blue);
+    box-shadow: 0 4px 12px rgba(0, 149, 232, 0.1);
+  }
+  .reward-card--featured {
+    border: 2px solid var(--ulule-blue);
+    background: linear-gradient(180deg, #eaf6fc 0%, var(--white) 60%);
+  }
+  .reward-card__badge {
+    position: absolute;
+    top: -10px;
+    left: 14px;
+    background: var(--ulule-blue);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .reward-card__badge--limited { background: var(--terracotta); }
+  .reward-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .reward-card__amount {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .reward-card__amount-old {
+    font-size: 14px;
+    color: var(--grey-400);
+    text-decoration: line-through;
+  }
+  .reward-card__name {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+  .reward-card__desc {
+    font-size: 13px;
+    color: var(--grey-600);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .reward-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 1px dashed var(--grey-300);
+    font-size: 11px;
+    color: var(--grey-600);
+  }
+  .reward-card__stock {
+    color: var(--terracotta);
+    font-weight: 600;
+  }
+  .no-reward {
+    background: var(--white);
+    border: 1px dashed var(--grey-400);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--grey-600);
+  }
+  .no-reward strong { color: var(--dark); font-weight: 600; }
+
+  /* FAQ */
+  .faq-item {
+    background: var(--white);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 1px solid var(--grey-300);
+    overflow: hidden;
+  }
+  .faq-question {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--green-900);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+  }
+  .faq-question::after {
+    content: '+';
+    font-size: 22px;
+    color: var(--ulule-blue);
+    transition: transform 0.2s;
+  }
+  .faq-item.open .faq-question::after { transform: rotate(45deg); }
+  .faq-answer {
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s, padding 0.3s;
+    color: var(--grey-600);
+    font-size: 14px;
+  }
+  .faq-item.open .faq-answer { max-height: 300px; padding: 0 20px 16px; }
+
+  /* Final CTA */
+  .final-cta {
+    background: var(--green-900);
+    color: white;
+    padding: 56px 24px;
+    text-align: center;
+    border-radius: 14px;
+    margin: 40px auto;
+    max-width: 1232px;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 15% 50%, rgba(123,192,150,0.25), transparent 50%),
+      radial-gradient(circle at 85% 50%, rgba(0,149,232,0.15), transparent 50%);
+  }
+  .final-cta__content { position: relative; z-index: 1; }
+  .final-cta h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(26px, 3.5vw, 38px);
+    margin-bottom: 14px;
+    letter-spacing: -1px;
+  }
+  .final-cta p {
+    font-size: 17px;
+    opacity: 0.88;
+    margin-bottom: 26px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .btn-contribute-final {
+    background: var(--ulule-blue);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-block;
+  }
+  .btn-contribute-final:hover { background: var(--ulule-blue-dark); }
+
+  footer {
+    background: var(--dark);
+    color: white;
+    padding: 36px 24px;
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER ULULE -->
+<header class="ulule-header">
+  <div class="ulule-header__inner">
+    <a href="#" class="ulule-logo">
+      <img src="images/logo-ulule.png" alt="Ulule">
+    </a>
+    <nav class="ulule-nav">
+      <a href="#">Lancer une collecte</a>
+      <a href="#">Formation</a>
+      <a href="#">Communauté</a>
+      <a href="#">Partenariats</a>
+      <a href="#">Découvrir Ulule</a>
+    </nav>
+    <div class="ulule-right">
+      <a href="#">🔍 Rechercher</a>
+      <a href="#">👤 Se connecter</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO avec carte centrale style Ulule -->
+<section class="hero-wrapper">
+  <div class="hero-card">
+    <h1 class="hero__title">Plan't B lance le kit d'hydroponie urbain nouvelle génération !</h1>
+    <p class="hero__subtitle">Votre compagnon pour cultiver fruits, légumes et herbes frais chez vous, toute l'année.</p>
+
+    <div class="hero__grid">
+      <!-- Vidéo -->
+      <div class="hero__video">
+        <img src="images/hero-kit-cuisine.jpg" alt="Plan't B kit hydroponique">
+        <div class="hero__video__play">▶</div>
+        <div class="hero__video__caption">Installé en 2 minutes dans votre cuisine</div>
+      </div>
+
+      <!-- Stats avec icônes Ulule -->
+      <div class="hero__stats">
+        <!-- Œuf : préventes -->
+        <div class="stat-line">
+          <div class="stat-icon">
+            <svg width="34" height="42" viewBox="0 0 34 42" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="17" cy="22" rx="14" ry="18" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="stat-text__value">0 <span style="font-weight: 400; font-size: 15px; color: var(--grey-600);">préventes sur 200</span></div>
+            <div><span class="stat-text__badge">Financé à 0 %</span></div>
+          </div>
+        </div>
+
+        <!-- Stats secondaires : escargot + calendrier -->
+        <div class="stats-divider">
+          <!-- Escargot : contributions -->
+          <div class="stat-line">
+            <div class="stat-icon">
+              <svg width="34" height="34" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="22" r="10" fill="none" stroke="#7bc096" stroke-width="2"/>
+                <circle cx="20" cy="22" r="6" fill="none" stroke="#7bc096" stroke-width="2"/>
+                <path d="M28 22 Q34 14 30 8 M30 8 L33 9 M30 8 L31 5" stroke="#7bc096" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M10 26 Q5 28 6 32 L10 32" stroke="#7bc096" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-text__value">0</div>
+              <div class="stat-text__label">contributions</div>
+            </div>
+          </div>
+
+          <!-- Calendrier : jours restants -->
+          <div class="stat-line">
+            <div class="stat-icon">
+              <svg width="34" height="34" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="10" width="28" height="24" rx="2" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+                <path d="M6 16 L34 16" stroke="#1a1a1a" stroke-width="2"/>
+                <path d="M13 6 L13 12 M27 6 L27 12" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+                <path d="M14 22 L18 26 L26 18" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-text__value">60</div>
+              <div class="stat-text__label">jours restants</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Contribuer -->
+        <a href="#" class="btn-contribute">
+          Contribuer
+          <small>À partir de 1 €</small>
+        </a>
+        <div class="secured-payment">Paiement sécurisé et sans engagement</div>
+      </div>
+    </div>
+
+    <!-- Footer carte : créateur + actions -->
+    <div class="hero__footer">
+      <div class="hero__creator">
+        <div class="creator-logo">P</div>
+        <div class="creator-info">
+          <div class="creator-info__name">Plan't B</div>
+          <div class="creator-info__meta">
+            <span>📍 Paris &amp; Lyon</span>
+            <span>🏷️ Alimentation</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__actions">
+        <a href="#" class="btn-action">Partager 🔗</a>
+        <a href="#" class="btn-action">Suivre ♡</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="people-on-page">
+    <svg width="20" height="14" viewBox="0 0 24 16"><circle cx="6" cy="8" r="3" fill="none" stroke="#5b5b5b" stroke-width="1.5"/><circle cx="18" cy="8" r="3" fill="none" stroke="#5b5b5b" stroke-width="1.5"/></svg>
+    Il y a 0 personne sur la page
+  </div>
+</section>
+
+<!-- ZONE PRINCIPALE 2 colonnes -->
+<div class="ulule-layout">
+  <main class="content">
+    <nav class="tabs-nav">
+      <a href="#about" class="tab-link active">Description</a>
+      <a href="#budget" class="tab-link">Financement</a>
+      <a href="#faq" class="tab-link">FAQ</a>
+      <a href="#actus" class="tab-link">Actualités</a>
+      <a href="#commentaires" class="tab-link">Commentaires</a>
+    </nav>
+
+    <section class="section" id="about">
+      <span class="section__label">Le projet</span>
+      <h2 class="section__title">Une cuisine qui sent le basilic frais, des tomates cerises cueillies au petit-déjeuner, des fraises en plein hiver — au 4ᵉ étage sans ascenseur.</h2>
+
+      <p class="section__intro">On a tous déjà payé 3,80 € un sachet de persil pour finalement en jeter la moitié au fond du frigo trois jours plus tard. Ou acheté des fraises hors saison qui ont parcouru 2 000 km pour finir fades. Plan't B propose une autre voie : faire pousser soi-même, en intérieur, sans terre, toute l'année.</p>
+
+      <p>Plan't B est né d'un constat : on consomme des fruits, des légumes et des herbes frais en ville, mais on n'en cultive pas. Pas par flemme — par <strong>manque de place, de lumière, et de mode d'emploi</strong>. Les jardinières en terre ? Salissantes, lourdes, et la coriandre y meurt en trois semaines. Les "potagers connectés" du commerce ? 300 € minimum, et un cycle de production qui pollue plus que ce qu'il fait pousser.</p>
+
+      <p>On a donc passé six mois à concevoir un système hydroponique <strong>compact, beau, et accessible</strong>. Un objet qu'on a envie de poser entre la machine à café et le grille-pain. Un objet qui pousse en silence, sans terre, sans odeur, et qui produit en continu : tomates cerises, fraises, mini-poivrons, piments, basilic, ciboulette, menthe, coriandre, salades, persil — selon vos envies du moment.</p>
+
+      <div class="pullquote">
+        "Je trouve l'idée géniale. Aujourd'hui mes herbes me coûtent une fortune et 30% finissent à la poubelle. Si ça pousse vraiment toute l'année, je signe demain."
+        <cite>— Sophie, 34 ans, Paris 11ᵉ</cite>
+      </div>
+
+      <h3>Ce que vous pourrez faire pousser</h3>
+      <p>L'hydroponie permet de cultiver une très grande variété de comestibles. Voici les principales catégories disponibles dès le lancement :</p>
+
+      <div class="veggie-grid">
+        <div class="veggie"><span class="veggie__icon">🍅</span><div class="veggie__name">Tomates cerises</div></div>
+        <div class="veggie"><span class="veggie__icon">🍓</span><div class="veggie__name">Fraises</div></div>
+        <div class="veggie"><span class="veggie__icon">🥬</span><div class="veggie__name">Salades &amp; mâche</div></div>
+        <div class="veggie"><span class="veggie__icon">🌶️</span><div class="veggie__name">Piments &amp; poivrons</div></div>
+        <div class="veggie"><span class="veggie__icon">🌿</span><div class="veggie__name">Basilic, menthe, coriandre</div></div>
+        <div class="veggie"><span class="veggie__icon">🥒</span><div class="veggie__name">Mini-concombres</div></div>
+        <div class="veggie"><span class="veggie__icon">🥗</span><div class="veggie__name">Roquette, épinards</div></div>
+        <div class="veggie"><span class="veggie__icon">🌸</span><div class="veggie__name">Fleurs comestibles</div></div>
+      </div>
+
+      <h3>Le problème qu'on attaque</h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card__number">3 200 km</div>
+          <div class="stat-card__text">parcourus en moyenne par les fruits &amp; légumes hors saison consommés en France</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__number">71 %</div>
+          <div class="stat-card__text">des urbains aimeraient cultiver mais n'osent pas se lancer</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__number">30 %</div>
+          <div class="stat-card__text">des fruits &amp; légumes frais sont jetés avant consommation</div>
+        </div>
+      </div>
+
+      <h3>Conçu pour tous les espaces urbains</h3>
+      <p>Que vous soyez en studio, en colocation, en appartement familial ou avec un petit balcon — Plan't B s'adapte à votre quotidien. Compact pour les petites cuisines, élégant pour rester en évidence, autonome pour s'oublier dans la routine.</p>
+
+      <div class="img-duo">
+        <div><img src="images/kit-salon.jpg" alt="Plan't B dans un salon"></div>
+        <div><img src="images/kit-balcon.jpg" alt="Plan't B sur un balcon"></div>
+      </div>
+
+      <h3>Comment ça marche</h3>
+      <p>L'hydroponie, c'est cultiver sans terre, en faisant circuler une eau légèrement enrichie en nutriments autour des racines. Les plantes poussent 30 à 50 % plus vite qu'en pleine terre, consomment 90 % d'eau en moins, et ne risquent ni moucherons ni mauvaises herbes.</p>
+
+      <ul>
+        <li>Vous insérez les pods biodégradables fournis (3 min)</li>
+        <li>Vous remplissez le réservoir une fois par semaine</li>
+        <li>La pompe et la LED de croissance s'activent automatiquement</li>
+        <li>Vous récoltez vos premières herbes en 3-4 semaines, vos premiers fruits en 6-8 semaines</li>
+      </ul>
+
+      <h3>Une version XL pour aller plus loin</h3>
+      <p>Pour celles et ceux qui veulent passer au niveau supérieur — familles nombreuses, amateurs de salades quotidiennes, passionnés — on développe également une version verticale haute capacité. Jusqu'à 30 plants simultanés, des variétés plus volumineuses, même simplicité d'usage.</p>
+
+      <div class="inline-img">
+        <img src="images/tour-hydroponique.jpg" alt="Version verticale Plan't B XL">
+        <div class="inline-img__caption">La version XL — déblocable en stretch goal à 20 000 €.</div>
+      </div>
+
+      <h3>Pourquoi Ulule, pourquoi maintenant&nbsp;?</h3>
+      <p>Avant d'investir dans une production industrielle, on veut <strong>valider que vous en voulez vraiment</strong>. Cette campagne, c'est notre preuve de concept grandeur nature. Si on atteint les 10 000 €, on lance la production des 200 premiers kits, livrés au printemps. Si on dépasse, on débloque des paliers bonus (variétés rares, application mobile, événements de lancement).</p>
+
+      <h3>Déjà adopté par des chefs</h3>
+      <p>Pendant la phase de conception, on a fait tester nos prototypes à plusieurs restaurants parisiens et lyonnais. Leur retour nous a confirmé un usage qu'on n'avait pas anticipé : la cuisine fine. Pour des restaurateurs qui travaillent à flux tendu, avoir des herbes coupées à la minute et des micro-pousses sans rupture d'approvisionnement, change la donne.</p>
+
+      <div class="inline-img">
+        <img src="images/kit-restaurant.jpg" alt="Plan't B en cuisine de restaurant">
+        <div class="inline-img__caption">Plan't B en test dans une cuisine de restaurant partenaire.</div>
+      </div>
+
+      <div class="pullquote">
+        "Avoir des micro-pousses et du basilic vivant, à portée de main, qu'on coupe au moment du dressage — ça transforme la finition d'un plat. Et économiquement, on arrête de jeter 40% de nos bottes."
+        <cite>— Chef d'un restaurant partenaire</cite>
+      </div>
+    </section>
+
+    <section class="section" id="budget">
+      <span class="section__label">À quoi va servir le financement</span>
+      <h2 class="section__title">10 000 € — chaque euro a sa raison d'être.</h2>
+      <p class="section__intro">On ne demande pas un chiffre rond pour faire joli. Voici précisément ce que financent vos contributions.</p>
+
+      <div class="budget-table">
+        <div class="budget-row">
+          <div class="budget-row__label">🏭 Production des 200 premiers kits hydroponiques</div>
+          <div class="budget-row__amount">5 500 €</div>
+          <div class="budget-row__percent">55 %</div>
+        </div>
+        <div class="budget-row">
+          <div class="budget-row__label">📦 Emballage éco-responsable &amp; logistique</div>
+          <div class="budget-row__amount">1 500 €</div>
+          <div class="budget-row__percent">15 %</div>
+        </div>
+        <div class="budget-row">
+          <div class="budget-row__label">🎁 Production du merch (tote bags, mugs, livret recettes)</div>
+          <div class="budget-row__amount">1 000 €</div>
+          <div class="budget-row__percent">10 %</div>
+        </div>
+        <div class="budget-row">
+          <div class="budget-row__label">💳 Commission Ulule (8 % TTC)</div>
+          <div class="budget-row__amount">800 €</div>
+          <div class="budget-row__percent">8 %</div>
+        </div>
+        <div class="budget-row">
+          <div class="budget-row__label">📣 Contenu &amp; communication post-campagne</div>
+          <div class="budget-row__amount">700 €</div>
+          <div class="budget-row__percent">7 %</div>
+        </div>
+        <div class="budget-row">
+          <div class="budget-row__label">🛡️ Marge de sécurité / imprévus</div>
+          <div class="budget-row__amount">500 €</div>
+          <div class="budget-row__percent">5 %</div>
+        </div>
+        <div class="budget-row budget-row--total">
+          <div class="budget-row__label">Total</div>
+          <div class="budget-row__amount">10 000 €</div>
+          <div class="budget-row__percent">100 %</div>
+        </div>
+      </div>
+
+      <h3>Et si on dépasse&nbsp;? 🚀</h3>
+      <p>Chaque palier dépassé débloque une amélioration concrète pour <strong>tous</strong> les contributeurs.</p>
+      <ul>
+        <li><strong>13 000 € :</strong> variétés rares incluses dans tous les kits (shiso, basilic thaï, tomate ananas)</li>
+        <li><strong>16 000 € :</strong> mini-app de suivi de croissance avec rappels d'entretien</li>
+        <li><strong>20 000 € :</strong> lancement de la version XL verticale + événement à Paris avec un chef partenaire</li>
+      </ul>
+    </section>
+
+    <section class="section" id="faq">
+      <span class="section__label">FAQ</span>
+      <h2 class="section__title">Vos questions, nos réponses.</h2>
+
+      <div class="faq-item">
+        <button class="faq-question">Peut-on vraiment faire pousser des fruits comme des tomates ou des fraises&nbsp;?</button>
+        <div class="faq-answer">Oui, à condition d'utiliser des variétés adaptées : tomates cerises naines, fraises de variétés "remontantes", mini-poivrons, piments. Le rendement est plus modeste qu'en pleine terre (compter 30-50 fraises par plant et par cycle, par exemple), mais sur l'année, c'est régulier et toujours frais.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Mon appartement est très peu lumineux, est-ce que ça marche quand même&nbsp;?</button>
+        <div class="faq-answer">Oui. Le kit intègre une LED de croissance horticole basse consommation qui fournit aux plantes exactement le spectre lumineux dont elles ont besoin. Vous pouvez l'installer dans un placard si vous voulez — ça pousse.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Quelle est la consommation électrique&nbsp;?</button>
+        <div class="faq-answer">Environ 0,12 kWh par jour, soit moins de 0,03 € par jour sur la base du tarif réglementé.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Quand vais-je recevoir mon kit&nbsp;?</button>
+        <div class="faq-answer">Production lancée immédiatement après la fin de la campagne. Livraisons prévues entre juin et juillet 2026.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Et si je n'aime pas&nbsp;? Y a-t-il une garantie&nbsp;?</button>
+        <div class="faq-answer">Oui. Une fois le kit reçu, vous avez 30 jours pour le tester. Si vos premières graines ne germent pas ou si le système ne fonctionne pas, on remplace ou on rembourse — sans discussion.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Et si la campagne n'atteint pas son objectif&nbsp;?</button>
+        <div class="faq-answer">Ulule fonctionne en tout-ou-rien. Si on n'atteint pas 10 000 €, vous n'êtes pas débités et nous ne touchons rien.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SIDEBAR contreparties -->
+  <aside class="sidebar">
+    <div class="sidebar-sticky">
+      <div class="rewards-section">
+        <h3 class="rewards-section__title">Choisissez votre contrepartie</h3>
+
+        <div class="no-reward">
+          <strong>💚 Don libre</strong> — Soutenez sans contrepartie, à partir de 1 €.
+        </div>
+
+        <div class="reward-card">
+          <div class="reward-card__price"><span class="reward-card__amount">15 €</span></div>
+          <div class="reward-card__name">La Graine</div>
+          <div class="reward-card__desc">Sachet de graines bio (3 variétés au choix : herbes, fruits ou légumes) + guide PDF "Démarrer l'hydroponie chez soi" + votre nom sur le mur des soutiens.</div>
+          <div class="reward-card__meta"><span>📅 Mai 2026</span><span>France 🇫🇷</span></div>
+        </div>
+
+        <div class="reward-card" style="margin-top: 18px;">
+          <div class="reward-card__badge reward-card__badge--limited">🔥 Early bird · 50 max</div>
+          <div class="reward-card__price">
+            <span class="reward-card__amount">45 €</span>
+            <span class="reward-card__amount-old">65 €</span>
+          </div>
+          <div class="reward-card__name">Le Starter Pack</div>
+          <div class="reward-card__desc">Mini-kit hydroponique 2 plants + tote bag toile bio sérigraphié + sachet de graines bio + guide PDF.</div>
+          <div class="reward-card__meta"><span class="reward-card__stock">50 disponibles</span><span>📅 Juin 2026</span></div>
+        </div>
+
+        <div class="reward-card reward-card--featured" style="margin-top: 18px;">
+          <div class="reward-card__badge">⭐ Le plus populaire</div>
+          <div class="reward-card__price"><span class="reward-card__amount">65 €</span></div>
+          <div class="reward-card__name">Le Kit Plan't B</div>
+          <div class="reward-card__desc">Kit hydroponique complet (4 plants : herbes, salades, mini-fruits au choix) + tote bag toile bio sérigraphié + carnet de suivi de culture + sachet de graines bio bonus.</div>
+          <div class="reward-card__meta"><span>📅 Juin 2026</span><span>France 🇫🇷</span></div>
+        </div>
+
+        <div class="reward-card">
+          <div class="reward-card__price"><span class="reward-card__amount">99 €</span></div>
+          <div class="reward-card__name">Le Coffret Récolte</div>
+          <div class="reward-card__desc">Kit complet 4 plants + mug céramique illustré (série limitée) + livret 15 recettes co-créé avec un chef + tote bag + carnet de culture.</div>
+          <div class="reward-card__meta"><span>📅 Juin 2026</span><span>France 🇫🇷</span></div>
+        </div>
+
+        <div class="reward-card">
+          <div class="reward-card__price"><span class="reward-card__amount">159 €</span></div>
+          <div class="reward-card__name">Le Kit Famille</div>
+          <div class="reward-card__desc">Grand kit hydroponique (8 plants : herbes, fruits, légumes) + coffret complet (mug, tote, recettes) + atelier visio collectif "Bien démarrer" + 2 sachets de graines bonus.</div>
+          <div class="reward-card__meta"><span>📅 Juin 2026</span><span>France 🇫🇷</span></div>
+        </div>
+
+        <div class="reward-card" style="margin-top: 18px;">
+          <div class="reward-card__badge">⭐ Limité · 10 max</div>
+          <div class="reward-card__price"><span class="reward-card__amount">290 €</span></div>
+          <div class="reward-card__name">Le Mécène Urbain</div>
+          <div class="reward-card__desc">Kit Famille complet + impression d'art botanique numérotée &amp; signée + dégustation chez un restaurant partenaire + visite des coulisses du projet.</div>
+          <div class="reward-card__meta"><span class="reward-card__stock">10 disponibles</span><span>📅 Juin 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section class="final-cta">
+  <div class="final-cta__content">
+    <h2>On a besoin de vous dès maintenant.</h2>
+    <p>Sur Ulule, c'est tout ou rien : si on n'atteint pas 10 000 €, le projet ne voit pas le jour. Chaque contribution, même modeste, fait avancer la jauge.</p>
+    <a href="#" class="btn-contribute-final">Je soutiens Plan't B</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Plan't B · contact@plantb.fr</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.classList.toggle('open');
+    });
+  });
+  const sections = document.querySelectorAll('.section');
+  const tabs = document.querySelectorAll('.tab-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 200;
+      if (scrollY >= top) current = sec.id;
+    });
+    tabs.forEach(t => {
+      t.classList.remove('active');
+      if (t.getAttribute('href') === '#' + current) t.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
